@@ -1,0 +1,50 @@
+class Item:
+    def __init__(self, id, name, rating):
+        self.id = id
+        self.name = name
+        self.rating = rating
+        self.mark = 0
+
+class Manager:
+    def __init__(self):
+        self.items = []
+
+    def add(self, student):
+        self.items.append(student)
+
+    def proc(self):
+        pass
+
+def read(filename):
+    items = []
+    with open(filename,"r") as f:
+        for line in f:
+            if line.strip():
+                data = line.strip().split(",")
+                items.append(Item(int(data[0]),data[1],float(data[2])))
+    return items
+
+def write(items,filename):
+    with open(filename,"w") as f:
+        for item in items:
+            f.write(f"{item.id},{item.name},{item.rating}\n")
+
+def main():
+
+    data = read("input.txt")
+
+    manager = Manager()
+    for item in data:
+        manager.add(item)
+
+    manager.proc()
+
+    write(manager.items, "output.txt")
+
+if __name__ == "__main__":
+    main()
+
+rmdir /s h     
+
+git config --global --unset user.name
+git config --global --unset user.email
